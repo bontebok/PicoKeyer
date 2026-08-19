@@ -180,14 +180,14 @@ async function requestMidiAccess() {
         const midiAccess = await navigator.requestMIDIAccess({ sysex: true });
         // Populate input
         for (let input of midiAccess.inputs.values()) {
-            if (input.name == 'PicoKeyer') {
+            if (input.name.search(/PicoKeyer/) >= 0) {
                 midiInput = input;
                 break;
             }
         }
         // Populate output
         for (let output of midiAccess.outputs.values()) {
-            if (output.name == 'PicoKeyer') {
+            if (output.name.search(/PicoKeyer/) >= 0) {
                 midiOutput = output;
                 break;
             }
